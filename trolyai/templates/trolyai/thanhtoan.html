@@ -1,0 +1,608 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh Toán - OpenClaw</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="{% static 'trolyai/css/style.css' %}">
+    <style>
+        /* Header không sticky trong trang thanh toán */
+        header {
+            position: static !important;
+        }
+        
+        .payment-page {
+            min-height: 100vh;
+            background: #1b877b;
+            padding: 40px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .payment-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        
+        .payment-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 25px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.6s ease-out;
+        }
+        
+        .payment-container p,
+        .payment-container span,
+        .payment-container div {
+            word-spacing: 0.05em;
+            letter-spacing: 0.01em;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .success-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #00786a 0%, #005a4f 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            animation: scaleIn 0.5s ease-out 0.3s both;
+            box-shadow: 0 10px 30px rgba(0, 120, 106, 0.3);
+        }
+        
+        @keyframes scaleIn {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+        
+        .success-icon::after {
+            content: '✓';
+            color: white;
+            font-size: 50px;
+            font-weight: bold;
+        }
+        
+        .success-header h4 {
+            font-size: 32px;
+            color: #00786a;
+            margin-bottom: 20px;
+            font-weight: 700;
+            line-height: 1.4;
+            text-align: center;
+        }
+        
+        .success-header p {
+            text-align: center;
+            line-height: 1.6;
+            font-size: 20px;
+            color: #00786a;
+            margin-bottom: 0;
+        }
+        
+        .payment-info {
+            background: linear-gradient(135deg, rgb(225, 247, 250) 0%, white 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .payment-info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 20px;
+            padding: 18px 20px;
+            background: white;
+            border-radius: 12px;
+            transition: transform 0.2s;
+            line-height: 1.6;
+            gap: 15px;
+        }
+        
+        .payment-info-item strong { font-weight: 600; flex-shrink: 0; }
+        .payment-info-item span:last-child { font-weight: 700; color: #e74c3c; text-align: right; }
+        .payment-info-item:hover { transform: translateX(5px); }
+        .payment-info-item strong { color: #00786a; font-size: 18px; }
+        .payment-info-item span:last-child { color: #e74c3c; font-weight: bold; font-size: 24px; }
+        
+        .payment-code {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border: 3px solid #ffc107;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+            color: #856404;
+            margin: 25px 0;
+            letter-spacing: 5px;
+            box-shadow: 0 5px 20px rgba(255, 193, 7, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .payment-code::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        .promo-note {
+            background: linear-gradient(135deg, #ffe5e5 0%, #ffcccc 100%);
+            border-left: 5px solid #e74c3c;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        
+        .promo-note p { color: #c0392b; font-weight: bold; font-size: 18px; margin: 0; text-align: center; line-height: 1.6; }
+        
+        .note-box {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border-left: 5px solid #28a745;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.2);
+        }
+        
+        .note-box p { font-size: 17px; line-height: 1.8; color: #155724; margin-bottom: 12px; text-align: justify; }
+        .note-box p:last-child { margin-bottom: 0; }
+        
+        .bank-info {
+            background: white;
+            border: 3px solid #00786a;
+            padding: 35px;
+            border-radius: 20px;
+            margin: 35px 0;
+            box-shadow: 0 10px 30px rgba(0, 120, 106, 0.2);
+        }
+        
+        .bank-info h4 {
+            color: #00786a;
+            font-size: 26px;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 700;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+            line-height: 1.4;
+        }
+        
+        .qr-code-container {
+            background: linear-gradient(135deg, #ffffff 0%, rgb(225, 247, 250) 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 25px 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border: 2px solid #e9ecef;
+        }
+        
+        .qr-code-wrapper {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            margin: 25px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        #qrcode {
+            max-width: 320px;
+            height: auto;
+            border-radius: 15px;
+            display: block;
+            margin: 0 auto;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s;
+        }
+        
+        #qrcode:hover { transform: scale(1.05); }
+        
+        .bank-details {
+            background: linear-gradient(135deg, rgb(225, 247, 250) 0%, white 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 25px;
+        }
+        
+        .bank-details p {
+            font-size: 18px;
+            margin-bottom: 15px;
+            line-height: 1.8;
+            padding: 15px 18px;
+            background: white;
+            border-radius: 10px;
+            transition: all 0.3s;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        
+        .bank-details p strong { min-width: 200px; flex-shrink: 0; font-weight: 600; }
+        .bank-details p span { flex: 1; min-width: 150px; }
+        .bank-details p:hover { background: #e9ecef; transform: translateX(5px); }
+        .bank-details strong { color: #00786a; display: inline-block; min-width: 180px; font-weight: 600; }
+        
+        .copy-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: auto;
+            padding: 8px 16px;
+            background: #00786a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        
+        .copy-btn:hover { background: #005a4f; transform: scale(1.05); }
+        .copy-btn:active { transform: scale(0.95); }
+        .copy-btn.copied { background: #00786a; }
+        
+        .info-box {
+            background: linear-gradient(135deg, rgb(225, 247, 250) 0%, white 100%);
+            border-left: 5px solid #00786a;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0, 120, 106, 0.2);
+        }
+        
+        .info-box p { color: #00786a; font-size: 17px; line-height: 1.8; margin-bottom: 12px; text-align: justify; }
+        .info-box p:last-child { margin-bottom: 0; }
+        
+        .waiting-payment {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-radius: 15px;
+            margin: 35px 0;
+            box-shadow: 0 5px 20px rgba(255, 193, 7, 0.3);
+        }
+        
+        .waiting-payment h5 {
+            font-size: 24px;
+            color: #856404;
+            font-weight: 600;
+            margin: 0;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .waiting-payment h5::after {
+            content: '...';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+        
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+
+        @media (max-width: 768px) {
+            body { font-size: 16px; line-height: 1.7; }
+            .container { padding: 0 15px; }
+            header { padding: 12px 0; }
+            .payment-page { padding: 15px 0; }
+            .payment-container { padding: 25px 18px; margin: 10px; border-radius: 18px; }
+            .success-header { margin-bottom: 25px; padding-bottom: 20px; }
+            .success-icon { width: 65px; height: 65px; margin-bottom: 18px; }
+            .success-icon::after { font-size: 40px; }
+            .success-header h4 { font-size: 20px; line-height: 1.35; margin-bottom: 12px; }
+            .success-header p { font-size: 15px; line-height: 1.6; }
+            .bank-info { padding: 22px 18px; margin: 20px 0; border-radius: 18px; }
+            .bank-info h4 { font-size: 20px; margin-bottom: 18px; }
+            .qr-code-container { padding: 20px 16px; margin: 18px 0; }
+            #qrcode { max-width: 100%; width: 100%; }
+            .bank-details { padding: 18px 15px; margin-top: 18px; }
+            .bank-details p { font-size: 15px; padding: 14px 12px; flex-direction: column; align-items: flex-start; gap: 10px; }
+            .bank-details strong { display: block; margin-bottom: 4px; font-size: 15px; width: 100%; }
+            .copy-btn { margin-left: 0; margin-top: 10px; padding: 10px 18px; font-size: 13px; width: 100%; max-width: 120px; }
+            .payment-info { padding: 20px 18px; margin: 20px 0; }
+            .payment-info-item { flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px; font-size: 16px; }
+            .payment-code { font-size: 20px; letter-spacing: 3px; padding: 18px 14px; }
+            .account-selector { padding: 18px 15px !important; }
+            .account-option { flex-direction: column !important; align-items: flex-start !important; padding: 12px !important; }
+            .footer { padding: 40px 0 25px; }
+            .social-icons-row { flex-direction: column; gap: 10px; }
+            .social-link { min-width: 100%; max-width: 100%; width: 100%; }
+        }
+        
+        @media (max-width: 375px) {
+            .payment-container { padding: 20px 15px; margin: 8px; }
+            .success-header h4 { font-size: 18px; }
+            .bank-info h4 { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="{% static 'trolyai/images/logo.png' %}" alt="Anh Lập Trình" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span class="logo-text" style="display:none;">Anh Lập Trình</span>
+            </div>
+            <button class="menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="nav-menu">
+                <a href="{% url 'index' %}">Trang chủ</a>
+                <a href="{% url 'index' %}#about">Về Anh Lập Trình</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="payment-page">
+        <div class="container">
+            <div class="payment-container">
+                <div class="success-header">
+                    <div class="success-icon"></div>
+                    <h4>Chúc mừng Bạn Đăng Ký Thành Công!</h4>
+                    <p>OpenClaw – Ra lệnh, AI làm việc trên máy tính thay bạn</p>
+                </div>
+
+                <div class="note-box">
+                    <p><strong>✨ Đừng trì hoãn, hãy bắt đầu dùng OpenClaw ngay và luôn để tạo đội ngũ AI làm việc trên máy tính thay bạn</strong></p>
+                    <p><strong>📹 Đăng ký là vào học ngay lập tức qua video,</strong></p>
+                    <p><strong>💬 Hướng dẫn và hỗ trợ 1-1 qua Utraview, Zalo, Zoom...</strong></p>
+                </div>
+
+                <div class="bank-info">
+                    <h4>💳 Thông tin nhận chuyển khoản</h4>
+                    
+                    <!-- Chọn tài khoản -->
+                    <div class="account-selector" style="margin-bottom: 30px; padding: 25px; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 15px; border: 2px solid #00786a;">
+                        <label style="display: block; font-size: 18px; font-weight: 600; color: #00786a; margin-bottom: 15px; text-align: center;">
+                            <i class="fas fa-university"></i> Chọn tài khoản thanh toán:
+                        </label>
+                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                            <label style="display: flex; align-items: center; padding: 15px; background: white; border-radius: 10px; cursor: pointer; transition: all 0.3s; border: 2px solid #e0e0e0;" class="account-option" onmouseover="this.style.borderColor='#00786a'; this.style.boxShadow='0 3px 10px rgba(0,120,106,0.2)';" onmouseout="this.style.borderColor='#e0e0e0'; this.style.boxShadow='none';">
+                                <input type="radio" name="account" value="thunhi" checked style="margin-right: 12px; width: 20px; height: 20px; cursor: pointer;" onchange="updateAccountInfo('thunhi')">
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 600; font-size: 17px; color: #333; margin-bottom: 5px;">Lê Thị Thu Nhi - Techcombank</div>
+                                    <div style="font-size: 14px; color: #666;">Số TK: 19034464432011</div>
+                                    <div style="font-size: 13px; color: #28a745; margin-top: 5px; font-weight: 500;">✓ Không cần xuất hóa đơn</div>
+                                </div>
+                            </label>
+                            <label style="display: flex; align-items: center; padding: 15px; background: white; border-radius: 10px; cursor: pointer; transition: all 0.3s; border: 2px solid #e0e0e0;" class="account-option" onmouseover="this.style.borderColor='#00786a'; this.style.boxShadow='0 3px 10px rgba(0,120,106,0.2)';" onmouseout="this.style.borderColor='#e0e0e0'; this.style.boxShadow='none';">
+                                <input type="radio" name="account" value="congty" style="margin-right: 12px; width: 20px; height: 20px; cursor: pointer;" onchange="updateAccountInfo('congty')">
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 600; font-size: 17px; color: #333; margin-bottom: 5px;">CÔNG TY TNHH ANH LẬP TRÌNH - MB Bank</div>
+                                    <div style="font-size: 14px; color: #666;">Số TK: 880208888</div>
+                                    <div style="font-size: 13px; color: #e74c3c; margin-top: 5px; font-weight: 500;">📄 Cần xuất hóa đơn</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- QR Code Section -->
+                    <div class="qr-code-container">
+                        <div class="qr-code-wrapper">
+                            <img src="{% static 'trolyai/images/Tech1.jpg' %}" alt="QR Code Chuyển Khoản" id="qrcode">
+                        </div>
+                    </div>
+
+                    <!-- Thông tin ngân hàng -->
+                    <div class="bank-details">
+                        <p>
+                            <strong>📌 Số Tài khoản:</strong>
+                            <span id="account-number" style="color: #e74c3c; font-size: 22px; font-weight: bold; letter-spacing: 1px;">19034464432011</span>
+                            <button class="copy-btn" id="copy-account-number" onclick="copyAccountNumber()">📋 Copy</button>
+                        </p>
+                        <p>
+                            <strong>👤 Tên người hưởng thụ:</strong>
+                            <span id="account-name" style="color: #333; font-size: 19px; font-weight: 600;">Lê Thị Thu Nhi</span>
+                            <button class="copy-btn" id="copy-account-name" onclick="copyAccountName()">📋 Copy</button>
+                        </p>
+                        <p>
+                            <strong>🏦 Ngân hàng:</strong>
+                            <span id="bank-name" style="font-size: 18px; color: #333;">Techcombank</span>
+                        </p>
+                        <p>
+                            <strong>💬 Nội dung CK:</strong>
+                            <span id="payment-content" style="color: #e74c3c; font-size: 20px; font-weight: bold; letter-spacing: 2px;">TDHCV343</span>
+                            <button class="copy-btn" onclick="copyToClipboard('TDHCV343', this)">📋 Copy</button>
+                        </p>
+                    </div>
+                    
+                    <!-- Thông báo xuất hóa đơn -->
+                    <div id="invoice-notice" style="display: none; background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%); border-left: 5px solid #ffc107; padding: 20px; border-radius: 12px; margin-top: 20px;">
+                        <p style="color: #856404; font-weight: bold; font-size: 17px; margin: 0; text-align: center; line-height: 1.6;">
+                            <i class="fas fa-file-invoice"></i> <strong>Lưu ý:</strong> Vui lòng yêu cầu xuất hóa đơn khi thanh toán qua tài khoản công ty. Hóa đơn sẽ được gửi qua email sau khi xác nhận thanh toán.
+                        </p>
+                    </div>
+
+                    <!-- Thông tin thanh toán -->
+                    <div class="payment-info" id="payment-info-bottom" style="margin-top: 25px;">
+                        <div class="payment-info-item">
+                            <span><strong>Số tiền cần thanh toán:</strong></span>
+                            <span>{{ course_amount }}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="promo-note" id="promo-note-bottom" style="margin-top: 15px;">
+                        <p>Ps: Chỉ khuyến mãi học phí duy nhất ngày hôm nay</p>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <p><strong>⏱️ Chuyển khoản xong chờ 5s sẽ tự động vào khóa học để anh em học ngay lập tức (Tết tranh thủ)</strong></p>
+                    <p><strong>📱 Nếu trường hợp không vào được khóa học, vui lòng chụp bill gởi qua số zalo: <span style="color: #0c5460; font-size: 19px; font-weight: 700;">0854838394</span>, chúng tôi sẽ kích hoạt thủ công cho anh em</strong></p>
+                </div>
+
+                <div class="waiting-payment">
+                    <h5>Đang chờ thanh toán</h5>
+                </div>
+
+                <!-- Thông tin đăng ký - render từ Django context (Python) -->
+                {% if customer_name %}
+                <div class="payment-info" style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border-left: 5px solid #2196f3; margin-top: 20px;">
+                    <p style="font-size: 18px; font-weight: bold; color: #1976d2; margin-bottom: 15px;">📋 Thông tin đăng ký:</p>
+                    <p style="font-size: 17px; margin: 8px 0;"><strong>Họ tên:</strong> {{ customer_name }}</p>
+                    <p style="font-size: 17px; margin: 8px 0;"><strong>Email:</strong> {{ customer_email|default:"N/A" }}</p>
+                    <p style="font-size: 17px; margin: 8px 0;"><strong>Số điện thoại:</strong> {{ customer_phone|default:"N/A" }}</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" id="contact">
+        <div class="container">
+            <h2>OpenClaw – Ra Lệnh, AI Làm Việc Thay Bạn</h2>
+            <h3 class="footer-motto">Tạo đội trợ lý AI chạy trên máy tính,<br>tự động hóa mọi công việc.</h3>
+            <div class="contact-info">
+                <p><strong>Công Ty TNHH Anh Lập Trình</strong></p>
+                <p><strong>Mã số thuế:</strong> 0318822989</p>
+                <p><strong>Điện thoại:</strong> 0914972102</p>
+                <p><strong>Email:</strong> contact@anhlaptrinh.vn</p>
+                <p><strong>Địa chỉ:</strong> Lầu 5: Toà Nhà ST. MORITZ, 1014 Phạm Văn Đồng, P, Thủ Đức, Thành phố Hồ Chí Minh</p>
+            </div>
+            
+            <!-- Social Media Links -->
+            <div class="social-links">
+                <h4>Kết nối với chúng tôi</h4>
+                <div class="social-icons-row">
+                    <a href="https://www.youtube.com/@pyanpython" target="_blank" rel="noopener noreferrer" class="social-link youtube-link">
+                        <span class="social-icon"><i class="fab fa-youtube"></i></span>
+                        <span class="social-text">Anh Lập Trình</span>
+                    </a>
+                    <a href="https://www.facebook.com/tudonghoanocode/" target="_blank" rel="noopener noreferrer" class="social-link facebook-link">
+                        <span class="social-icon"><i class="fab fa-facebook-f"></i></span>
+                        <span class="social-text">Anh Lập Trình</span>
+                    </a>
+                    <a href="https://www.facebook.com/pythonchonguoilon/" target="_blank" rel="noopener noreferrer" class="social-link facebook-link">
+                        <span class="social-icon"><i class="fab fa-facebook-f"></i></span>
+                        <span class="social-text">Anh Lập Trình - Trợ Lý A.I</span>
+                    </a>
+                    <a href="https://www.facebook.com/PythonVBARevitExcelAutocad/" target="_blank" rel="noopener noreferrer" class="social-link facebook-link">
+                        <span class="social-icon"><i class="fab fa-facebook-f"></i></span>
+                        <span class="social-text">Anh Lập Trình - Python</span>
+                    </a>
+                </div>
+            </div>
+            
+            <p class="copyright">&copy; 2024. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Script chỉ xử lý UI: chuyển QR, copy clipboard (bắt buộc phải client-side) -->
+    <!-- Toàn bộ logic form, email, webhook đã ở Python Django (views.py) -->
+    <script>
+        // Dữ liệu tài khoản ngân hàng (chỉ dùng cho chuyển QR code & copy)
+        var accountData = {
+            thunhi: {
+                qrCode: '{% static "trolyai/images/Tech1.jpg" %}',
+                accountNumber: '19034464432011',
+                accountName: 'Lê Thị Thu Nhi',
+                bankName: 'Techcombank',
+                needsInvoice: false
+            },
+            congty: {
+                qrCode: '{% static "trolyai/images/MB1.jpg" %}',
+                accountNumber: '880208888',
+                accountName: 'CÔNG TY TNHH ANH LẬP TRÌNH',
+                bankName: 'MB Bank',
+                needsInvoice: true
+            }
+        };
+        
+        function updateAccountInfo(accountType) {
+            var account = accountData[accountType];
+            if (!account) return;
+            var qrImg = document.getElementById('qrcode');
+            if (qrImg) { qrImg.src = account.qrCode; }
+            var el;
+            el = document.getElementById('account-number');
+            if (el) el.textContent = account.accountNumber;
+            el = document.getElementById('account-name');
+            if (el) el.textContent = account.accountName;
+            el = document.getElementById('bank-name');
+            if (el) el.textContent = account.bankName;
+            el = document.getElementById('invoice-notice');
+            if (el) el.style.display = account.needsInvoice ? 'block' : 'none';
+        }
+        
+        function copyAccountNumber() {
+            var r = document.querySelector('input[name="account"]:checked');
+            if (r) { var a = accountData[r.value]; if (a) copyToClipboard(a.accountNumber, document.getElementById('copy-account-number')); }
+        }
+        function copyAccountName() {
+            var r = document.querySelector('input[name="account"]:checked');
+            if (r) { var a = accountData[r.value]; if (a) copyToClipboard(a.accountName, document.getElementById('copy-account-name')); }
+        }
+        
+        function copyToClipboard(text, button) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(function() { showCopySuccess(button); }).catch(function() { fallbackCopy(text, button); });
+            } else { fallbackCopy(text, button); }
+        }
+        function fallbackCopy(text, button) {
+            var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+            document.body.appendChild(ta); ta.focus(); ta.select();
+            try { document.execCommand('copy'); showCopySuccess(button); } catch(e) { alert('Copy thủ công: ' + text); }
+            document.body.removeChild(ta);
+        }
+        function showCopySuccess(button) {
+            var orig = button.textContent; button.textContent = '✓ Đã copy!'; button.classList.add('copied');
+            setTimeout(function() { button.textContent = orig; button.classList.remove('copied'); }, 2000);
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            var def = document.querySelector('input[name="account"]:checked');
+            if (def) updateAccountInfo(def.value);
+        });
+    </script>
+    <script src="{% static 'trolyai/js/script.js' %}"></script>
+</body>
+</html>

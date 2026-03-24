@@ -1,0 +1,402 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw – Ra lệnh, AI làm việc trên máy tính thay bạn</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="{% static 'trolyai/css/style.css' %}">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="{% static 'trolyai/images/logo.png' %}" alt="Anh Lập Trình" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span class="logo-text" style="display:none;">Anh Lập Trình</span>
+            </div>
+            <button class="menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="nav-menu">
+                <a href="#home">Trang chủ</a>
+
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-tagline">
+                <h2>RA LỆNH – AI LÀM VIỆC TRÊN MÁY TÍNH THAY BẠN</h2>
+            </div>
+            <h1 class="hero-title"><strong>OpenClaw – Tạo đội trợ lý AI chạy trên máy tính, mỗi trợ lý phụ trách một việc riêng, bạn chỉ cần ra lệnh.</strong></h1>
+            <p class="hero-subtitle">Không cần biết lập trình. Chỉ cần hiểu công việc của mình, bạn sẽ xây dựng được đội ngũ AI phục vụ 24/7 trên chính máy tính của bạn.</p>
+            <p class="hero-description">Dành cho freelancer, nhà khởi nghiệp hay đang chuẩn bị khởi nghiệp, hay bất kỳ ai yêu thích tự động hóa công việc và đam mê công nghệ.</p>
+            <a href="#registration-info" class="cta-button">Đăng Ký Ngay</a>
+        </div>
+    </section>
+
+
+    <!-- Q&A Content -->
+    <section class="qa-section" id="main">
+        <div class="container">
+            <div class="qa-list">
+
+                <div class="testimonial-quote">
+                    <div class="quote-icon">💬</div>
+                    <blockquote>
+                        "Openclaw này hay ở chỗ – gần như chả phải làm gì, mình nói nó, nó làm cho mình hết"
+                    </blockquote>
+                    <p class="quote-author">— Người dùng nói về Openclaw</p>
+                </div>
+
+                <div class="qa-block">
+                    <h3 class="qa-question">Trong chương trình mình sẽ được học tạo đa trợ lý đúng không?</h3>
+                    <div class="qa-answer">
+                        <p>Đúng, bạn có thể tạo nhiều trợ lý khác nhau, mỗi trợ lý phụ trách một công việc cụ thể. Khi cần giao việc, chỉ cần gọi tên đúng trợ lý đó trong group chat.</p>
+                        <p>Ví dụ:</p>
+                        <p><strong>@trolynhaclich:</strong> 10 phút nữa nhắc họp → Trợ lý nhắc lịch sẽ tự động xử lý.</p>
+                        <p><strong>@thongtinson:</strong> cho thông tin về Sơn → Trợ lý thông tin sẽ tìm kiếm và trả lời.</p>
+                        <p>Mỗi trợ lý có workspace riêng và lưu lịch sử làm việc riêng biệt, không bị lẫn lộn.</p>
+                    </div>
+                </div>
+
+                <div class="qa-block">
+                    <h3 class="qa-question">Trong chương trình bạn có hướng dẫn cài đặt và cách sử dụng luôn không? Mình chả biết gì hết.</h3>
+                    <div class="qa-answer">
+                        <p>Đúng rồi, mình sẽ hướng dẫn bạn từ A đến Z. Không hướng dẫn thì làm sao bạn thực hiện được? Bạn cũng không cần biết kiến thức lập trình hay AI gì trước đó cả nhé. Rất dễ cài đặt và sử dụng—bạn chỉ cần làm theo video mình hướng dẫn, vướng mắc thì mình gỡ cho.</p>
+                    </div>
+                </div>
+
+                <div class="qa-block">
+                    <h3 class="qa-question">Cho tôi xem nội dung bài giảng?</h3>
+                    <div class="qa-answer">
+                        <p>Nhiều bạn muốn xem chi tiết nội dung bài giảng giống như là một sự chứng thực. Nhưng bạn quan tâm đến cái đó để làm gì? Điều quan trọng là sau khi kết thúc khóa học, bạn sẽ làm được những gì. Trong quá trình giảng dạy, mình sẽ liên tục điều chỉnh bài giảng cho phù hợp với từng bạn và trao đổi riêng với từng người — không theo nội dung cố định nào cả, miễn sao ra kết quả.</p>
+                        <p style="margin-top: 10px;">Bên mình chỉ cung cấp nội dung chính được học:</p>
+                        <p style="margin-top: 10px; margin-left: 20px;">1. Bạn sẽ học cách cài đặt và đào tạo cũng như sử dụng trợ lý AI làm thay công việc trên chính máy tính của bạn, cách kết hợp OpenClaw với Antigravity để tiết kiệm thời gian và tài nguyên.</p>
+                        <p style="margin-top: 10px; margin-left: 20px;">2. Bạn sẽ tạo nhiều trợ lý, mỗi trợ lý đảm nhận một nhiệm vụ. Bạn chỉ cần ra lệnh qua Telegram hoặc Zalo là trợ lý sẽ làm việc cho bạn.</p>
+                        <p style="margin-top: 10px; margin-left: 20px;">3. Mình sẽ hướng dẫn bạn ứng dụng vào công việc cụ thể như phân tích dữ liệu, điều khiển website, tự động hóa công việc… Bạn chỉ cần ra lệnh, trợ lý sẽ làm giúp, bạn cứ theo tư duy của mình hướng dẫn để ứng dụng vào chính công việc của bạn (bạn biết công việc của bạn làm gì thì bạn sẽ tạo ra trợ lý làm thay công việc đó cho bạn).</p>
+                        <p style="margin-top: 10px;">Bản chất của tạo trợ lý AI giống như thuê một trợ lý người thật vậy. Khi nào bạn thấy một công việc mất thời gian, dễ nhầm lẫn, hoặc đơn giản là bạn không muốn làm nữa, thì bạn giao cho trợ lý AI làm thay. Đơn giản như vậy.</p>
+                    </div>
+                </div>
+
+                <div class="qa-block">
+                    <h3 class="qa-question">Trong chương trình, mình có được học cách sử dụng AI để đọc file Excel, Word và các tài liệu trên máy tính, rồi tự động tạo báo cáo từ các tài liệu đó không?</h3>
+                    <div class="qa-answer">
+                        <p>Có chứ bạn. Bạn sẽ được học và hướng dẫn làm việc này. Giờ AI rất thông minh rồi, những công việc như vậy không cần anh em vất vả nữa đâu.</p>
+                    </div>
+                </div>
+
+                <div class="qa-block">
+                    <h3 class="qa-question">Bạn có thể sử dụng OpenClaw để tự động điều khiển website không? Ví dụ như tự động đăng nhập, lấy thông tin hoặc tải tài liệu?</h3>
+                    <div class="qa-answer">
+                        <p>Có nhé! Mình sẽ hướng dẫn bạn chi tiết luôn—bạn chỉ cần làm theo là được. Bất kỳ website nào bạn cũng có thể điều khiển được. Đảm bảo bao phê, rất sướng khi sử dụng để tự động hóa công việc.</p>
+                    </div>
+                </div>
+
+                <div class="qa-block">
+                    <h3 class="qa-question">Trong chương trình có hướng dẫn mình tự động tạo website rồi gắn tên miền chỉ bằng vài câu lệnh không?</h3>
+                    <div class="qa-answer">
+                        <p>Dĩ nhiên có rồi! Rất mạnh luôn. Bạn chỉ cần một dòng lệnh là đã có thể tự động hóa các tác vụ như tạo website, gắn tên miền riêng… Dĩ nhiên bạn phải sở hữu VPS khi sử dụng tính năng này. Ngay website này bạn đang đọc cũng được tạo ra bằng dòng lệnh như vậy đấy.</p>
+                    </div>
+                </div>
+
+                <div class="qa-block">
+                    <h3 class="qa-question">Bạn có demo hay dùng thử không? Phải có thì mình mới tin tưởng được nhé.</h3>
+                    <div class="qa-answer">
+                        <p>Mỗi cá nhân và tổ chức đều có cách làm việc riêng theo đặc thù công việc—không ai giống ai. Bạn có thể xem video demo, nhưng không có phiên bản dùng thử. Lý do? Bạn cần tự tạo trợ lý dành riêng cho mình, chứ không phải dùng sản phẩm có sẵn của người khác. Nếu dùng sản phẩm có sẵn, bạn sẽ không thể sử dụng hiệu quả vì nó không phù hợp với quy trình làm việc của bạn. Chỉ bạn mới hiểu công việc của bạn nhất thôi.</p>
+                    </div>
+                </div>
+
+                <div class="qa-block">
+                    <h3 class="qa-question">OpenClaw có thể làm gì cho bạn?</h3>
+                    <div class="qa-answer">
+                        <ul class="techniques-list">
+                            <li><strong>Tạo đội trợ lý AI chạy trên máy tính:</strong> Mỗi trợ lý hoạt động độc lập trên máy tính của bạn, sẵn sàng nhận lệnh bất cứ lúc nào.</li>
+                            <li><strong>Mỗi trợ lý phụ trách một việc riêng:</strong> Trợ lý viết content, trợ lý xử lý Excel, trợ lý đăng bài Facebook... mỗi "nhân viên AI" chuyên một nhiệm vụ.</li>
+                            <li><strong>Giao việc bằng cách tag đúng trợ lý:</strong> Bạn chỉ cần tag tên trợ lý và ra lệnh, AI sẽ tự động thực hiện công việc đó.</li>
+                            <li><strong>Tự động hóa thao tác trên website:</strong> Trợ lý AI có thể điều khiển trình duyệt, tự động đăng nhập, điền form, thu thập dữ liệu từ các website.</li>
+                            <li><strong>Lấy và phân tích dữ liệu tự động:</strong> Tự động crawl dữ liệu từ web, phân tích thông tin, tổng hợp báo cáo theo yêu cầu của bạn.</li>
+                            <li><strong>Xử lý Excel, báo cáo, workflow:</strong> Trợ lý AI đọc, ghi, phân tích file Excel, tạo báo cáo tự động, xây dựng workflow xử lý dữ liệu.</li>
+                            <li><strong>Kết nối với các nền tảng để tự động hóa mạnh hơn:</strong> OpenClaw tích hợp với nhiều nền tảng để tạo các chuỗi tự động hóa phức tạp, kết nối nhiều ứng dụng với nhau.</li>
+                            <li><strong>Tự động nhắn tin Facebook Fanpage:</strong> Trợ lý AI tự động trả lời tin nhắn Fanpage, chăm sóc khách hàng 24/7 không cần người trực.</li>
+                            <li><strong>Tự động tạo nội dung và hình ảnh đăng bài:</strong> AI tự động viết content, tạo hình ảnh minh họa và đăng bài lên các nền tảng mạng xã hội theo lịch trình.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="qa-block">
+                    <h3 class="qa-question">OpenClaw khác gì ChatGPT thông thường?</h3>
+                    <div class="qa-answer">
+                        <p>ChatGPT chỉ trả lời câu hỏi trên giao diện chat. OpenClaw thì khác – nó thực sự HÀNH ĐỘNG trên máy tính của bạn.</p>
+                        <p>OpenClaw sử dụng API của các AI mạnh nhất (GPT, Gemini, Claude...) kết hợp với hệ thống Automation và Computer Use để tạo ra các trợ lý AI có thể: mở trình duyệt, click chuột, nhập dữ liệu, xử lý file, gửi tin nhắn, đăng bài... hoàn toàn tự động.</p>
+                        <p>Nói đơn giản: ChatGPT là "hỏi – đáp". OpenClaw là "ra lệnh – AI làm việc thay bạn trên máy tính".</p>
+                    </div>
+                </div>
+
+                <div class="qa-block">
+                    <h3 class="qa-question">OpenClaw chạy trên máy tính nào được?</h3>
+                    <div class="qa-answer">
+                        <p>OpenClaw chạy được trên cả Windows và macOS. Bạn chỉ cần cài đặt theo hướng dẫn, mọi trợ lý AI sẽ hoạt động ngay trên máy tính của bạn. Không cần server riêng, không cần hosting – tất cả đều chạy local trên máy bạn.</p>
+                    </div>
+                </div>
+
+                <div class="qa-block">
+                    <h3 class="qa-question">Tôi cần API gì để dùng OpenClaw?</h3>
+                    <div class="qa-answer">
+                        <p>Bạn cần API của OpenAI (ChatGPT) hoặc các AI khác như Google Gemini, Claude. Chi phí API tùy theo nhu cầu sử dụng của bạn – xài nhiều tốn nhiều, xài ít tốn ít, không xài thì không tốn. Bên mình sẽ hướng dẫn bạn cách đăng ký và sử dụng API từ A-Z.</p>
+                    </div>
+                </div>
+
+
+                <div class="qa-block">
+                    <h3 class="qa-question">Tại sao nhiều bạn (nhất là những bạn có tuổi trong công việc) khó ứng dụng AI để tạo trợ lý AI cá nhân hóa cho công việc?</h3>
+                    <div class="qa-answer">
+                        <p>Khi mới khởi nghiệp, mình gần như phải tự làm mọi thứ. Từ quay video, làm hình ảnh, xây thương hiệu cho tới đọc số liệu, phân tích dữ liệu, tất cả đều tự xoay sở. Ngày nào cũng có rất nhiều việc, và lúc đó mình luôn mong có một trợ lý AI cá nhân hóa để đỡ bớt gánh nặng.</p>
+                        <p>Nhưng vấn đề là mình lại từng nghĩ phải làm nó thật hoàn hảo ngay từ đầu. Prompt chưa ưng là sửa tiếp, kịch bản chưa mượt là chỉnh lại, đầu ra chưa đúng ý là làm lại từ đầu. Cứ như vậy, mình rơi vào vòng lặp chỉnh sửa không ngừng, tốn rất nhiều thời gian mà kết quả vẫn chưa đâu vào đâu. Làm một lúc thì thấy mệt, rồi nản.</p>
+                        <p>Sau này mình mới nhận ra một điều rất đơn giản: trợ lý AI cũng giống như một nhân viên mới. Ban đầu, không thể đòi hỏi nó hiểu ý mình 100% ngay lập tức. Điều quan trọng hơn là để nó bắt đầu chạy, bắt đầu tạo ra kết quả, dù chưa hoàn hảo. Khi đã có sản phẩm đầu tiên rồi, mình mới tiếp tục chỉnh prompt, sửa kịch bản, bổ sung dữ liệu và hoàn thiện dần.</p>
+                        <p>Nếu ngay từ đầu cứ đòi mọi thứ phải hoàn hảo, thì rất dễ mắc kẹt và không bao giờ đi tới bước hoàn thành. Vì vậy, khi xây trợ lý AI cá nhân hóa cho công việc, hãy ưu tiên làm cho nó hoạt động được trước, rồi tối ưu sau. Cứ để nó đồng hành cùng mình từng chút một, rồi theo thời gian nó sẽ ngày càng tốt hơn.</p>
+                    </div>
+                </div>
+
+                <div class="qa-block">
+                    <h3 class="qa-question">Chương trình có gì khác biệt? Tại sao tôi nên chọn chương trình này?</h3>
+                    <div class="qa-answer">
+                        <p>Học theo hình thức vướng đâu gỡ đó, không lý thuyết lan man trong giai đoạn đầu học. Quan trọng là bạn phải quen dần với nền tảng, khi quen rồi thì mọi thứ đơn giản thôi. Mấu chốt là phải quen, phải ứng dụng được nó trước, rồi sau đó cứ ứng dụng nhiều, ứng dụng nhiều bạn sẽ xài được thôi.</p>
+                        <p><strong>Lưu ý:</strong> Học cái gì cũng vậy, giai đoạn đầu luôn vật vã, không có cái gì dễ ăn cả. Giống như bạn làm quen với công việc mới thôi, mọi thứ đều lạ lẫm, chả có cái gì dễ ăn cả. Nhất là giai đoạn đầu luôn khó khăn vật vã.</p>
+                    </div>
+                </div>
+
+
+                <div class="qa-block">
+                    <h3 class="qa-question">Mọi người bỏ cuộc thường ở giai đoạn nào?</h3>
+                    <div class="qa-answer">
+                        <p>Hầu hết mọi người bỏ cuộc giữa chừng là vì không vượt qua được giai đoạn đầu. Mới đầu bạn nhảy vào học, bạn bị vướng, hay bạn nhìn thấy giao diện không quen, rồi bạn phán câu "khó quá trời ạ" thế là bạn rụng ngay giữa đường mất tiêu.</p>
+                    </div>
+                </div>
+
+                <div class="qa-block">
+                    <h3 class="qa-question">Tôi đang làm công việc này... Có áp dụng được không?</h3>
+                    <div class="qa-answer">
+                        <p>Mỗi cá nhân, công việc, sản phẩm và sếp đều có nhu cầu tự động hóa riêng. Thực tế, không có công cụ nào đáp ứng được sự linh hoạt trong công việc trừ khi bạn tự tạo ra nó. Ngày nay, chúng ta không cần phải vất vả viết code nữa mà có thể dùng nocode – chỉ cần kéo thả đơn giản là có thể tạo ra công cụ theo ý muốn, từ việc tạo video đến hình ảnh phục vụ công việc của bạn.</p>
+                    </div>
+                </div>
+
+                <div class="qa-block">
+                    <h3 class="qa-question">Tôi yếu công nghệ lắm, gần như số 0 luôn</h3>
+                    <div class="qa-answer">
+                        <p>Hầu hết ai mới đầu học cũng đều là số 0 về công nghệ cả thôi, chả ai hơn ai cả đâu, nhưng cứ học tập, thực hành nhiều sẽ quen. Vướng thì gỡ thôi, chỉ là giai đoạn đầu bạn không quen nên sẽ vật vã. Quen rồi sẽ khác.</p>
+                        <p>Còn mà bạn cứ sợ này, sợ nọ, có 1000 nỗi sợ thì nói thật lòng bạn chả học được gì, bạn nên đưa vào cái thế phải cày thì mới có thành quả. Biết đâu sẽ thay đổi hoàn toàn sự nghiệp với kiến thức này. Vậy nên cứ học đừng sợ gì cả.</p>
+                    </div>
+                </div>
+
+                <div class="qa-block">
+                    <h3 class="qa-question">Tôi không biết gì về lập trình cả.</h3>
+                    <div class="qa-answer">
+                        <p>Cái này là nocode nên bạn chả cần biết gì về lập trình đâu, thời giờ mọi thứ đã được mô-đun hóa rồi, bạn không phải vật vã với những dòng code nữa đâu.</p>
+                    </div>
+                </div>
+
+                <div class="qa-block">
+                    <h3 class="qa-question">Lớn tuổi có học được không?</h3>
+                    <div class="qa-answer">
+                        <p>Học tốt nhé, bên mình học viên hầu như U40, U50, thậm chí U60 vẫn học tốt. Đừng để tuổi tác là rào cản. Cuộc sống giờ chả ai quan tâm bạn lớn tuổi hay nhỏ tuổi đâu, ra ngoài đường hay đi làm cũng chả ai ưu ái cho bạn vì bạn lớn tuổi. Tự bản thân bạn phải cố gắng nỗ lực hàng ngày thôi.</p>
+                        <p>Chả ai chiếu cố cho bạn khi bạn lớn tuổi cả, thời đại giờ là vậy.</p>
+                    </div>
+                </div>
+
+                <div class="qa-block">
+                    <h3 class="qa-question">Tại sao khóa học lại thu phí thay vì miễn phí?</h3>
+                    <div class="qa-answer">
+                        <p>Đây là khóa học chuyên môn, chứ không phải khóa học làm giàu để có thể cho bạn "bay" rồi sau đó bán khóa học chuyên sâu. Để học tốt giai đoạn đầu học tập, bạn luôn phải có gì đó đánh đổi. Ví dụ: tốn chút tài chính, bạn tiếc tiền mà cày, học cho ra kết quả, học cho đáng đồng tiền bát gạo, kiểu như của đau con xót, học cho nó ra kết quả.</p>
+                        <p>Mình cũng từng tham gia nhiều khóa học miễn phí hoặc mua lậu với giá chỉ vài trăm ngàn nhưng chỉ đăng ký thôi và gần như không xem bât kỳ bài giảng nào, vì thật sự chưa đủ động lực để mình cày. Các khóa học miễn phí chủ yếu là khóa phiễu để họ bán tiếp khóa chuyên sâu cho các bạn.</p>
+                        <p>Với việc có chút tiền chứng tỏ bạn đã sẵn sàng nghiêm túc về nó, còn ở chế độ thử "xem nó thế nào" rất khó học.</p>
+                        <p>Mình biết khi nói điều này có thể bị cho là "lùa gà", nhưng qua 5 năm kinh nghiệm đào tạo, mình nhận thấy học viên thường học hiệu quả hơn khi học phí cao. Dù có bị chỉ trích, mình vẫn phải nói ra sự thật này.</p>
+                    </div>
+                </div>
+
+                <div class="qa-block">
+                    <h3 class="qa-question">Thế lỡ khóa học không phù hợp với tôi thì sao?</h3>
+                    <div class="qa-answer">
+                        <p>Bạn có thể xem trên kênh YouTube bên mình về cách giảng dạy vướng đâu gỡ đó của mình. Nói thật lòng, có nhiều bạn đăng ký vậy thôi nhưng không có vô học. Nhưng bạn xem cách học của mình và rồi bạn tự chiến, vướng thì hỏi mình thôi, chứ chẳng học bài giảng của mình, thật là ngạc nhiên khi các bạn ấy vẫn học tốt. Khóa học mình là một cái cò khởi động việc học tập của các bạn vậy.</p>
+                        <p>Bạn đăng ký để có tinh thần học tập thôi. Còn nếu bạn đăng ký xong trong vòng 7 ngày mà bạn thấy không hài lòng thì hoàn tiền lại thôi (nhưng ít ai nhắn tin bên mình để hoàn tiền lắm).</p>
+                    </div>
+                </div>
+
+                <div class="qa-block">
+                    <h3 class="qa-question">Bên mình có lùa gà không?</h3>
+                    <div class="qa-answer">
+                        <p>Lùa gà hay không phụ thuộc vào học viên là chủ yếu. Hầu hết các khóa học đều bị cho là lùa gà vì tỷ lệ học viên thành công rất thấp. Nhiều lời quảng cáo ngon lành nhưng khi học thực tế không được như mong muốn. Tuy nhiên, nếu không quảng cáo hứa hẹn thì ít ai chịu học.</p>
+                        <p>Vậy nên việc ứng dụng kiến thức phụ thuộc vào chính bạn – bạn phải tự tư duy để áp dụng hiệu quả vào công việc.</p>
+                    </div>
+                </div>
+
+                <div class="qa-block">
+                    <h3 class="qa-question">Cách để học hiệu quả?</h3>
+                    <div class="qa-answer">
+                        <p>Yếu tố quan trọng nhất là thái độ học tập. Bạn phải học với tâm thế như đây là cơ hội duy nhất để đột phá công việc. Nhớ nha! Là cơ hội duy nhất.</p>
+                        <p>Giống như khi bắt đầu một công việc mới – ban đầu kiến thức bằng không, bị đồng nghiệp cũ "ăn hiếp", bị sếp la. Nhưng sau vài tháng, khi đã bắt nhịp được, bạn sẽ làm được hết. Đó là vì bạn bị đặt vào tình thế phải cố gắng: không học, không làm, không thực hành thì sẽ xấu hổ với đồng nghiệp, với sếp và có nguy cơ bị đuổi việc. Vì vậy, bạn thường nỗ lực để hoàn thành công việc. Sau một thời gian, bạn có thể làm được mọi thứ chỉ cần có đề bài, và sẽ không còn bị "ăn hiếp" nữa.</p>
+                    </div>
+                </div>
+
+
+                <div class="qa-block">
+                    <h3 class="qa-question">Chi phí để sử dụng ứng dụng thứ 3 thế nào?</h3>
+                    <div class="qa-answer">
+                        <p>Về nguyên tắc, chẳng có gì miễn phí, ngay cả khóa học của mình. Trên đời miễn phí chỉ có cứt chim và nước mưa thôi. Nhưng hầu hết các nền tảng đều có phiên bản miễn phí hay dùng thử cả.</p>
+                        <p>Thời đại công nghệ mà cái gì bạn cũng trả phí là không chịu nổi, nên bạn hãy tận dụng sự miễn phí trước. Nếu thấy nó hay, ngon lành thì sử dụng. Quan trọng là bạn học được OpenClaw về tự động hóa, quan trọng cái đó. Sau đó bạn có thể tạo trợ lý a.i tự động hóa công việc theo mục đích và phù hợp với tài chính của bạn, nên đừng lo chuyện đó nhé.</p>
+                    </div>
+                </div>
+
+                <div class="qa-block">
+                    <h3 class="qa-question">Cách học qua video đúng không? Rảnh giờ nào học giờ đó? Có hỗ trợ gì không?</h3>
+                    <div class="qa-answer">
+                        <p>Dĩ nhiên có hỗ trợ, học vướng đâu gỡ đó mà. Không hỗ trợ sao bạn học? Hỗ trợ qua Ultraview, Zalo, Zoom. Cách học này phù hợp với bạn tay ngang học tập và ứng dụng vào công việc hơn. Rảnh giờ nào cày giờ đó, cứ tranh thủ thôi, chứ sức đâu mà ngồi nghe mấy thầy giảng chung chung, nghe nó chán lắm, bạn học được chứ mình thì thua nhé.</p>
+                    </div>
+                </div>
+
+                <div class="qa-block">
+                    <h3 class="qa-question">Mình không tin bạn lắm, trên mạng lừa đảo nhiều lắm, ai biết được?</h3>
+                    <div class="qa-answer">
+                        <p>Bạn có thể kiểm tra thông tin bên mình nha, YouTube, Fanpage, trang cá nhân của mình.</p>
+                        <p>Nếu bạn vẫn chưa tin tưởng, thì mình cũng đành chịu thôi vì không có cách nào khác để thuyết phục.</p>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section class="pricing" id="register">
+        <div class="container">
+            <div class="pricing-card">
+                <form class="registration-form" id="registrationForm" method="POST" action="{% url 'register' %}">
+                    {% csrf_token %}
+                    {% if messages %}
+                    <div class="form-messages">
+                        {% for message in messages %}
+                        <p style="color: {% if message.tags == 'error' %}#e74c3c{% else %}#27ae60{% endif %}; font-weight: 600; margin-bottom: 10px;">{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    <!-- Video Demo Section -->
+                    <div class="video-demo-container" id="demo" style="margin-bottom: 40px;">
+                        <h2 class="section-title">Xem Demo Thực Tế</h2>
+                        <p class="video-demo-note">
+                            👇 Đây chỉ là <strong>một vài ví dụ demo</strong> — mỗi người có một đặc thù công việc riêng.
+                            Bạn hoàn toàn có thể tạo ra các trợ lý AI tự động hóa theo đúng quy trình và nhu cầu cá nhân của mình.
+                        </p>
+                        <div class="video-grid">
+                            <div class="video-item">
+                                <h3 class="video-title">Demo 1: Trợ Lý AI Tự Động Hóa Công Việc</h3>
+                                <div class="video-embed-wrapper">
+                                    <iframe src="https://www.youtube.com/embed/LlSaXSJA1zI" title="Demo 1 - Trợ lý AI tự động hóa công việc" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                                </div>
+                            </div>
+                            <div class="video-item">
+                                <h3 class="video-title">Demo 2: Trợ Lý AI Chạy Trên Máy Tính</h3>
+                                <div class="video-embed-wrapper">
+                                    <iframe src="https://www.youtube.com/embed/2ECmdpuYRc4" title="Demo 2 - Trợ lý AI chạy trên máy tính" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Giảng viên section -->
+                    <div class="qa-block" style="margin-bottom: 40px; border-bottom: 1px solid var(--border); padding-bottom: 30px;">
+                        <h3 class="qa-question" style="font-size: 20px; font-weight: 700; color: var(--green-dark); line-height: 1.4; margin-bottom: 16px; padding-left: 20px; border-left: 4px solid var(--green);">Giảng viên là ai mà dám đứng ra giảng dạy?</h3>
+                        <div class="qa-answer" style="padding-left: 24px;">
+                            <p style="font-size: 16px; line-height: 1.85; color: var(--text-body); margin-bottom: 12px; text-align: justify;">Mình cũng chỉ là một nhân viên văn phòng bình thường, không có gì nổi bật. Mình quyết định học lập trình để tạo sự khác biệt trong công việc với các đồng nghiệp. Vì "lớn tuổi" mà vẫn làm "lính quèn", không có gì khác biệt nên bị mọi người coi thường, sếp cũng chẳng đánh giá cao.</p>
+                            <p style="font-size: 16px; line-height: 1.85; color: var(--text-body); margin-bottom: 12px; text-align: justify;">Giai đoạn đầu học tập, thật sự mình cũng bỏ cuộc nhiều lần, bỏ rồi học lại tới 4-5 lần. Nhưng sau đó, mình đã nhìn lại bản thân và tự hỏi tại sao mình luôn yếu kém so với đồng nghiệp.</p>
+                            <p style="font-size: 16px; line-height: 1.85; color: var(--text-body); margin-bottom: 12px; text-align: justify;">Thì ra là do cách học sai. Cách học đúng và đơn giản ở đây là "vướng đâu gỡ đó" – cứ ứng dụng vào công việc thực tế, gặp khó khăn thì tìm cách giải quyết. Khi mình đổi phương pháp học tập, chỉ 1 tháng mình đã thành thạo được lập trình. Sau đó mình bắt đầu học nocode và cũng vậy, học rất nhanh và hiệu quả. Ăn thua ở đây là cách học.</p>
+                            <p style="font-size: 16px; line-height: 1.85; color: var(--text-body); margin-bottom: 12px; text-align: justify;">Cách học "thực hành trước, lý thuyết sau – vướng đâu gỡ đó" đã thay đổi cả cuộc đời mình và có thể sẽ thay đổi cuộc đời bạn. Đừng lăn tăn quá nhiều, cứ mạnh dạn thực hành trước đã.</p>
+                        </div>
+                    </div>
+                    <h2 class="pricing-title-before-form" id="registration-info">Phí chương trình OpenClaw: 1480K cho 5 anh em nhanh nhất hôm nay</h2>
+                    <p class="pricing-note">(phí sẽ tăng dần từng ngày)</p>
+                    <p class="guarantee-text">✅ Hoàn tiền trong vòng 07 ngày (không hỏi lý do)</p>
+                    <p class="guarantee-text">Nếu phát hiện chém gió không như quảng cáo chấp nhận phạt gấp 02 lần học phí</p>
+                    <div class="form-group">
+                        <label for="name">Họ Và Tên</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Số Điện Thoại</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Nhập Số Điện Thoại">
+                    </div>
+                    <input type="hidden" id="url" name="url" value="">
+                    <input type="hidden" id="origin_url" name="origin_url" value="">
+                    <button type="submit" class="submit-btn">Đăng Ký OpenClaw Ngay</button>
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function() {
+                            const urlField = document.getElementById('url');
+                            const originUrlField = document.getElementById('origin_url');
+                            if (urlField) urlField.value = window.location.href;
+                            if (originUrlField) originUrlField.value = window.location.origin;
+                        });
+                    </script>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <h2>OpenClaw – Ra Lệnh, AI Làm Việc Thay Bạn</h2>
+            <h3 class="footer-motto">Tạo đội trợ lý AI chạy trên máy tính,<br>tự động hóa mọi công việc.</h3>
+            <div class="contact-info">
+                <p><strong>Liên Hệ</strong></p>
+                <p><strong>Email:</strong> contact@anhlaptrinh.com</p>
+                <p><strong>Điện thoại:</strong> 0914972102</p>
+                <p><strong>Công Ty TNHH Anh Lập Trình</strong></p>
+                <p><strong>Mã số thuế:</strong> 0318822989</p>
+                <p><strong>Địa chỉ:</strong> Lầu 5: Toà Nhà ST. MORITZ, 1014 Phạm Văn Đồng, P, Thủ Đức, Thành phố Hồ Chí Minh</p>
+            </div>
+            
+            <!-- Social Media Links -->
+            <div class="social-links">
+                <h4>Kết nối với chúng tôi</h4>
+                <div class="social-icons-row">
+                    <a href="https://www.youtube.com/@pyanpython" target="_blank" rel="noopener noreferrer" class="social-link youtube-link">
+                        <span class="social-icon"><i class="fab fa-youtube"></i></span>
+                        <span class="social-text">Anh Lập Trình</span>
+                    </a>
+                    <a href="https://www.facebook.com/tudonghoanocode/" target="_blank" rel="noopener noreferrer" class="social-link facebook-link">
+                        <span class="social-icon"><i class="fab fa-facebook-f"></i></span>
+                        <span class="social-text">Anh Lập Trình</span>
+                    </a>
+                    <a href="https://www.facebook.com/pythonchonguoilon/" target="_blank" rel="noopener noreferrer" class="social-link facebook-link">
+                        <span class="social-icon"><i class="fab fa-facebook-f"></i></span>
+                        <span class="social-text">Anh Lập Trình - OpenClaw</span>
+                    </a>
+                    <a href="https://www.facebook.com/PythonVBARevitExcelAutocad/" target="_blank" rel="noopener noreferrer" class="social-link facebook-link">
+                        <span class="social-icon"><i class="fab fa-facebook-f"></i></span>
+                        <span class="social-text">Anh Lập Trình - Python</span>
+                    </a>
+                </div>
+            </div>
+            
+            <p class="copyright">&copy; 2024. All rights reserved.</p>
+            <p class="footer-motto" style="margin-top: 20px;">Ra lệnh – AI làm việc trên máy tính thay bạn</p>
+        </div>
+    </footer>
+
+    <!-- Floating CTA -->
+    <a href="#registration-info" class="floating-cta">✦ ĐĂNG KÝ NGAY</a>
+
+    <!-- Script chỉ xử lý UI (scroll, animation, mobile menu) -->
+    <!-- Form và webhook đều xử lý bằng Python Django (views.py) -->
+    <script src="{% static 'trolyai/js/script.js' %}"></script>
+</body>
+</html>

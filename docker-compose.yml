@@ -1,0 +1,28 @@
+services:
+  oplw-django:
+    build: .
+    container_name: oplw-django
+    restart: always
+    volumes:
+      - .:/app
+    expose:
+      - "8000"
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.oplw-http.rule=Host(`oplw.anhlaptrinh.vn`)
+      - traefik.http.routers.oplw-http.entrypoints=web
+      - traefik.http.routers.oplw-http.middlewares=oplw-redirect
+      - traefik.http.routers.oplw-https.rule=Host(`oplw.anhlaptrinh.vn`)
+      - traefik.http.routers.oplw-https.entrypoints=websecure
+      - traefik.http.routers.oplw-https.tls=true
+      - traefik.http.routers.oplw-https.tls.certresolver=mytlschallenge
+      - traefik.http.middlewares.oplw-redirect.redirectscheme.scheme=https
+      - traefik.http.middlewares.oplw-redirect.redirectscheme.permanent=true
+      - traefik.http.services.oplw.loadbalancer.server.port=8000
+      - traefik.docker.network=root_traefik
+    networks:
+      - root_traefik
+
+networks:
+  root_traefik:
+    external: true
